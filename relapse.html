@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>relapse</title>
+		<style>
+			body {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				height: 100vh;
+				background: #f3f4f6;
+				font-family: Arial, sans-serif;
+			}
+			.calculator {
+				background: white;
+				border-radius: 20px;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+				padding: 20px;
+				display: grid;
+				grid-template-rows: auto 1fr;
+				width: 300px;
+			}
+			.display {
+				background: #e5e7eb;
+				padding: 15px;
+				border-radius: 10px;
+				text-align: right;
+				font-size: 1.2rem;
+				margin-bottom: 15px;
+				min-height: 40px;
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+			}
+			.buttons {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 10px;
+			}
+			button {
+				padding: 15px;
+				font-size: 1.2rem;
+				border: none;
+				border-radius: 10px;
+				background: #d1d5db;
+				cursor: pointer;
+				transition: background 0.2s ease;
+			}
+			button:hover {
+				background: #9ca3af;
+			}
+			.equals {
+				background: #4ade80;
+			}
+			.equals:hover {
+				background: #22c55e;
+			}
+			.reset {
+				background: #f87171;
+			}
+			.reset:hover {
+				background: #ef4444;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="calculator">
+			<div class="display" id="display"></div>
+			<div class="buttons">
+				<button>7</button>
+				<button>8</button>
+				<button>9</button>
+				<button class="reset">−</button>
+
+				<button>4</button>
+				<button>5</button>
+				<button>6</button>
+				<button>/</button>
+
+				<button>1</button>
+				<button>2</button>
+				<button>3</button>
+				<button>*</button>
+
+				<button>0</button>
+				<button>.</button>
+				<button class="equals">=</button>
+				<button>+</button>
+			</div>
+		</div>
+
+		<script>
+			let display = document.getElementById("display");
+			let buttons = document.querySelectorAll("button");
+			let phraseTimeouts = [];
+
+			let phrases = [
+				// ["hindi na", 1500],
+				// ["makalaya", 3000],
+				// ["dinadalaw", 1500],
+				// ["mo ko", 1000],
+				// ["bawat gabi", 2000],
+				["i miss you", 3000],
+			];
+
+			buttons.forEach((button) => {
+				button.addEventListener("click", () => {
+					if (button.classList.contains("equals")) {
+						startPhraseCycle();
+					} else if (button.classList.contains("reset")) {
+						resetDisplay();
+					} else {
+						display.textContent += button.textContent;
+					}
+				});
+			});
+
+			function startPhraseCycle() {
+				resetDisplay();
+				let delay = 0;
+				phrases.forEach(([text, time]) => {
+					let timeout = setTimeout(() => {
+						display.textContent = text;
+					}, delay);
+					phraseTimeouts.push(timeout);
+					delay += time;
+				});
+			}
+
+			function resetDisplay() {
+				phraseTimeouts.forEach((t) => clearTimeout(t));
+				phraseTimeouts = [];
+				display.textContent = "";
+			}
+		</script>
+	</body>
+</html>
